@@ -113,6 +113,15 @@ func TestNewVocabularyRejects(t *testing.T) {
 	}
 }
 
+func TestTokens(t *testing.T) {
+	vocabulary := newVocabulary(t, "he", "ll")
+	want := withBytes("he", "ll")
+	vocabulary.Tokens()[0] = "changed"
+	if got := vocabulary.Tokens(); !slices.Equal(got, want) {
+		t.Errorf("Tokens() = %q, want %q", got, want)
+	}
+}
+
 func FuzzEncode(f *testing.F) {
 	tokens := []string{"ab", "bc", "abc", "aa", "ca", "aab", "cab", "bcab", " a", "b "}
 	vocabulary := newVocabulary(f, tokens...)

@@ -70,3 +70,8 @@ func (v *Vocabulary) Decode(ids []int) ([]byte, error) {
 	}
 	return text, nil
 }
+
+// Tokens returns the tokens in the order of their IDs.
+func (v *Vocabulary) Tokens() []string {
+	return slices.Clone(v.tokens)
+}
