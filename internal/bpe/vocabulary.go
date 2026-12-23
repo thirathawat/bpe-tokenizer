@@ -1,4 +1,5 @@
-// Package bpe implements byte-pair encoding, which represents text as the IDs of tokens.
+// Package bpe implements byte-pair encoding, which represents text as the IDs of tokens. It
+// learns the tokens from a text, by joining the neighbors that occur together most often.
 package bpe
 
 import (
@@ -74,4 +75,10 @@ func (v *Vocabulary) Decode(ids []int) ([]byte, error) {
 // Tokens returns the tokens in the order of their IDs.
 func (v *Vocabulary) Tokens() []string {
 	return slices.Clone(v.tokens)
+}
+
+// add gives token the next ID. The vocabulary must not have the token yet.
+func (v *Vocabulary) add(token string) {
+	v.ids[token] = len(v.tokens)
+	v.tokens = append(v.tokens, token)
 }

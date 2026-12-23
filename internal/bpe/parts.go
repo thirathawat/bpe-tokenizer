@@ -72,6 +72,17 @@ func (p parts) tokens() iter.Seq[string] {
 	}
 }
 
+// pairs returns the token that each two neighbors would form, in order.
+func (p parts) pairs() iter.Seq[string] {
+	return func(yield func(string) bool) {
+		for start := 0; start < len(p.piece) && p.ends[start] < len(p.piece); start = p.ends[start] {
+			if !yield(p.piece[start:p.ends[p.ends[start]]]) {
+				return
+			}
+		}
+	}
+}
+
 // candidate is a token that two neighbors in a piece can form.
 type candidate struct {
 	id, start, end int
